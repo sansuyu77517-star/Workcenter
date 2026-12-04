@@ -318,6 +318,143 @@ td.empty{ text-align:center; color:var(--ink-mute); padding:40px 18px; font-size
 .badge.stop{ background:var(--red-soft); color:var(--red); border-color:#EECCC7; }
 .table-foot{ margin:10px 0 0; font-size:12.5px; color:var(--ink-mute); }
 
+/* ── 업무일지 · 날짜로 보기 ──────────────────────────── */
+.daybar{
+  background:linear-gradient(180deg,#FDFAF2 0%,#FBF6E9 100%);
+  border:1px solid var(--hair); border-radius:12px;
+  padding:13px 13px 11px; margin:0 0 15px;
+}
+.daybar-lbl{
+  display:flex; align-items:center; gap:7px; margin:0 0 9px;
+  font-size:12px; font-weight:800; letter-spacing:.14em; color:var(--gold-deep);
+}
+.daybar-lbl .i{ width:15px; height:15px; }
+.daynav{ display:flex; align-items:center; gap:8px; }
+.daystep{
+  flex:0 0 auto; width:48px; height:52px; padding:0;
+  display:inline-flex; align-items:center; justify-content:center;
+  background:#fff; color:var(--green-dark); border:1px solid var(--hair);
+  border-radius:11px; cursor:pointer; font:inherit; font-size:23px; line-height:1;
+  transition:background .12s ease, border-color .12s ease;
+}
+.daystep:hover{ background:var(--gold-soft); border-color:#E2CFA6; }
+.daystep:active{ transform:translateY(1px); }
+.daystep:focus-visible, .jump button:focus-visible, .dayhist button:focus-visible{
+  outline:3px solid rgba(199,154,69,.45); outline-offset:1px;
+}
+#jd-업무일지{
+  flex:1 1 auto; width:auto; min-width:0; min-height:52px;
+  font-family:var(--serif); font-size:19px; font-weight:700; letter-spacing:-.01em;
+  color:var(--green-dark); text-align:center; background:#fff;
+}
+.jump{ display:flex; gap:6px; flex-wrap:wrap; margin:9px 0 0; }
+.jump button{
+  flex:1 1 auto; min-height:42px; padding:8px 12px;
+  font:inherit; font-size:15px; font-weight:800; letter-spacing:-.01em;
+  color:var(--ink-soft); background:#fff; border:1px solid var(--hair);
+  border-radius:999px; cursor:pointer;
+  transition:background .12s ease, color .12s ease, border-color .12s ease;
+}
+.jump button:hover{ background:var(--gold-soft); border-color:#E2CFA6; color:#6C5220; }
+.jump button.on{
+  background:var(--green); border-color:var(--green); color:#FCFAF3;
+  box-shadow:0 9px 18px -14px rgba(28,50,37,.95);
+}
+.jump button.on:hover{ background:var(--green-dark); border-color:var(--green-dark); color:#fff; }
+.dayline{
+  margin:11px 0 0; padding:9px 2px 0; border-top:1px dashed #E7DCC4;
+  font-size:14.5px; font-weight:700; color:var(--ink-soft); line-height:1.55;
+}
+.dayline b{
+  font-family:var(--serif); font-size:17px; font-weight:800; color:var(--green-dark);
+  letter-spacing:-.01em;
+}
+.dayline .mute{ font-weight:600; color:var(--ink-mute); }
+.dayhist{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin:10px 0 0; }
+.dayhist[hidden]{ display:none; }
+.dayhist .hl{ font-size:12px; font-weight:800; letter-spacing:.05em; color:var(--ink-mute); }
+.dayhist button{
+  font:inherit; font-size:13.5px; font-weight:800; color:var(--ink-soft);
+  background:#fff; border:1px solid var(--hair); border-radius:999px;
+  padding:5px 11px; cursor:pointer; letter-spacing:0; min-height:34px;
+}
+.dayhist button:hover{ background:var(--gold-soft); border-color:#E2CFA6; color:#6C5220; }
+.dayhist button.on{ background:var(--green-soft); border-color:#CFDECB; color:var(--green-dark); }
+.dayhist .more{ font-size:12.5px; font-weight:700; color:var(--ink-mute); }
+
+/* 전체 보기 — 날짜별 머리줄 */
+@media (min-width:701px){
+  table.journal col.w-who{ width:78px; }
+  table.journal col.w-kind{ width:98px; }
+  table.journal col.w-state{ width:88px; }
+  table.journal col.w-note{ width:140px; }
+}
+/* 지난 기록은 잘리지 않고 다 읽히도록 업무내용만 여러 줄로 */
+table.journal td.c-txt.wide{
+  max-width:none; white-space:normal; overflow:visible; text-overflow:clip;
+  line-height:1.5;
+}
+table.journal td.c-txt:not(.wide){ max-width:150px; }
+tr.daysep td{
+  background:linear-gradient(90deg,#FBF2DE,#FFFDF6 72%);
+  border-top:1px solid #EADFC6; border-bottom:1px solid #F3EBD9;
+  padding:9px 12px; white-space:nowrap;
+}
+tr.daysep .dd{
+  font-family:var(--serif); font-size:16.5px; font-weight:800;
+  color:var(--green-dark); letter-spacing:-.01em;
+}
+tr.daysep .dw{ margin-left:7px; font-size:12.5px; font-weight:800; color:var(--gold-deep); letter-spacing:.02em; }
+tr.daysep .cnt{ float:right; font-size:12.5px; font-weight:800; color:var(--ink-mute); }
+.jempty{ display:block; }
+.jempty .big{
+  display:block; margin:0 0 6px; font-family:var(--serif);
+  font-size:18.5px; font-weight:800; color:var(--green-dark); letter-spacing:-.01em;
+}
+.jempty .hint{ display:block; font-size:14px; color:var(--ink-mute); }
+.jempty button{
+  margin:14px 0 0; font:inherit; font-size:14.5px; font-weight:800;
+  color:var(--green-dark); background:#fff; border:1px solid var(--hair);
+  border-radius:999px; padding:9px 18px; cursor:pointer; min-height:42px;
+}
+.jempty button:hover{ background:var(--gold-soft); border-color:#E2CFA6; }
+@media (max-width:430px){
+  .daystep{ width:44px; height:50px; font-size:21px; }
+  #jd-업무일지{ font-size:17px; }
+  .jump button{ flex:1 1 44%; }
+  .dayline b{ font-size:16px; }
+}
+@media (max-width:700px){
+  tr.daysep .cnt{ display:none; }
+  /* 휴대폰에서는 기록 하나를 카드처럼 — 구분·상태를 한 줄, 업무내용은 아래에 온 줄로 */
+  table.journal{ display:block; width:100%; font-size:15.5px; }
+  table.journal colgroup, table.journal thead{ display:none; }
+  table.journal tbody{ display:block; }
+  table.journal tbody tr{
+    display:flex; flex-wrap:wrap; align-items:center; gap:7px;
+    padding:12px 13px; border-bottom:1px solid var(--hair-2); background:#fff;
+  }
+  table.journal tbody tr:nth-child(even){ background:#FEFCF7; }
+  table.journal tbody td{ display:block; border:0; padding:0; background:transparent !important; }
+  table.journal td.c-who, table.journal td.c-note{ display:none; }
+  table.journal td.c-kind{
+    order:1; padding:2px 9px; border-radius:6px; background:var(--gold-soft) !important;
+    color:var(--gold-deep); font-size:12.5px; font-weight:800; letter-spacing:.02em;
+  }
+  table.journal td.c-badge{ order:2; }
+  table.journal td.c-txt.wide{
+    order:3; flex:1 1 100%; max-width:none; white-space:normal;
+    font-size:15.5px; line-height:1.6;
+  }
+  table.journal tr.daysep{ padding:0; border-bottom:0; background:transparent; }
+  table.journal tr.daysep td{
+    flex:1 1 100%; background:linear-gradient(90deg,#FBF2DE,#FFFDF6 72%) !important;
+    padding:9px 13px; border-top:1px solid #EADFC6; border-bottom:1px solid #F3EBD9;
+  }
+  table.journal tr.emptyrow{ display:block; padding:0; }
+  table.journal td.empty{ display:block; padding:32px 16px; width:auto; }
+}
+
 /* ── 견적서 ─────────────────────────────────────────── */
 .quote-bar{
   flex:0 0 auto; display:flex; align-items:center; gap:14px; flex-wrap:wrap;
@@ -918,7 +1055,7 @@ main::-webkit-scrollbar-track, .table-wrap::-webkit-scrollbar-track{ background:
         <div>
           <div class="eyebrow">매일의 기록</div>
           <h1>업무일지</h1>
-          <p class="sub">오늘 한 일을 적어 두면 구글 시트에 바로 쌓입니다.</p>
+          <p class="sub">오늘 한 일을 적으면 구글 시트에 바로 쌓입니다. 지난 기록은 날짜를 골라 보실 수 있습니다.</p>
         </div>
         <div class="head-tools">
           <button class="btn" type="button" data-export="업무일지"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>엑셀·CSV로 저장</button>
@@ -973,7 +1110,23 @@ main::-webkit-scrollbar-track, .table-wrap::-webkit-scrollbar-track{ background:
 
         <div class="card">
           <h2>기록한 업무일지</h2>
-          <p class="card-sub">최근 것이 위에 옵니다. 검색으로 찾아보세요.</p>
+          <p class="card-sub">날짜를 고르면 그날 기록만 모아 봅니다. 「전체」를 누르면 날짜별로 차례로 보입니다.</p>
+          <div class="daybar">
+            <div class="daybar-lbl"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>날짜로 보기</div>
+            <div class="daynav">
+              <button class="daystep" type="button" data-jstep="-1" aria-label="하루 앞 날 보기">‹</button>
+              <input type="date" id="jd-업무일지" aria-label="볼 날짜 고르기">
+              <button class="daystep" type="button" data-jstep="1" aria-label="하루 뒤 날 보기">›</button>
+            </div>
+            <div class="jump" id="jump-업무일지" role="group" aria-label="빠른 보기">
+              <button type="button" data-jump="all" class="on" aria-pressed="true">전체</button>
+              <button type="button" data-jump="today" aria-pressed="false">오늘</button>
+              <button type="button" data-jump="yesterday" aria-pressed="false">어제</button>
+              <button type="button" data-jump="week" aria-pressed="false">최근 7일</button>
+            </div>
+            <p class="dayline" id="jline-업무일지">기록을 불러오는 중…</p>
+            <div class="dayhist" id="jhist-업무일지" hidden></div>
+          </div>
           <div class="filters">
             <div class="grow"><input type="search" id="q-업무일지" data-filter="업무일지:q" placeholder="내용·작성자로 찾기" aria-label="업무일지 검색"></div>
             <select id="fk-업무일지" data-filter="업무일지:구분" aria-label="구분으로 거르기">
@@ -1511,7 +1664,7 @@ main::-webkit-scrollbar-track, .table-wrap::-webkit-scrollbar-track{ background:
   };
 
   var DATA = { '업무일지':[], '고객예약':[], '매출':[], '인건비':[] };
-  var SEL  = { '업무일지':{q:'',구분:'',진행상태:''}, '고객예약':{q:'',유형:''}, '매출':{q:'',월:''}, '인건비':{q:'',월:''} };
+  var SEL  = { '업무일지':{q:'',구분:'',진행상태:'',날짜:'',범위:''}, '고객예약':{q:'',유형:''}, '매출':{q:'',월:''}, '인건비':{q:'',월:''} };
   var CAL  = [];
   var CALSEL = { q:'', scope:'upcoming' };
   var state = { loading:false, loadedAt:null, error:null, panel:'home', quoteReady:false, calCheck:null };
@@ -1573,6 +1726,28 @@ main::-webkit-scrollbar-track, .table-wrap::-webkit-scrollbar-track{ background:
     return p.m + '/' + p.d;
   }
   function curYM(){ return kstNow().slice(0,7); }
+
+  /* ══ 업무일지 — 날짜 도우미 ══════════════════════ */
+  /* 오늘(0) · 어제(-1) 처럼 오늘에서 며칠 움직인 날짜를 '2026-12-05' 꼴로 */
+  function kstDay(offset){
+    var p = cpd(kstNow());
+    if (!p) return '';
+    if (offset) p = cshift(p, offset);
+    return p.y + '-' + pad2(p.m) + '-' + pad2(p.d);
+  }
+  function jdShift(d, n){
+    var p = cpd(d) || cpd(kstNow());
+    if (!p) return '';
+    p = cshift(p, n);
+    return p.y + '-' + pad2(p.m) + '-' + pad2(p.d);
+  }
+  function dayWord(d){ var p = pd(d); return p ? WD[new Date(p.y, p.m - 1, p.d).getDay()] : ''; }
+  function dayLabel(d){ var p = pd(d); return p ? (p.m + '월 ' + p.d + '일') : ''; }
+  function dayFull(d){
+    var p = pd(d);
+    if (!p) return '';
+    return dayLabel(d) + ' (' + dayWord(d) + '요일)';
+  }
 
   /* ══ 구글 캘린더 일정 — 날짜 도우미 ═══════════════ */
   var WD = ['일','월','화','수','목','금','토'];
@@ -1767,6 +1942,12 @@ main::-webkit-scrollbar-track, .table-wrap::-webkit-scrollbar-track{ background:
     return sorted(tab, DATA[tab].filter(function (r) {
       if (q && rowText(tab, r).indexOf(q) < 0) return false;
       if (tab === '업무일지') {
+        var dd = fmtDate(r[dk]);
+        if (s.범위 === 'week') {
+          if (!(dd && dd >= kstDay(-6) && dd <= kstDay(0))) return false;
+        } else if (s.날짜) {
+          if (dd !== s.날짜) return false;
+        }
         if (s.구분 && String(r.구분) !== s.구분) return false;
         if (s.진행상태 && String(r.진행상태) !== s.진행상태) return false;
       }
@@ -1803,22 +1984,63 @@ main::-webkit-scrollbar-track, .table-wrap::-webkit-scrollbar-track{ background:
     if (h === '인원') return '<td class="c-num">' + (String(v).trim() === '' ? '—' : fmtNum(num(v)) + '명') + '</td>';
     if (h === '루코스반영' || h === '진행상태') return '<td class="c-badge">' + badgeFor(h, v) + '</td>';
     var text = String(v === null || v === undefined ? '' : v);
-    return '<td class="c-txt" title="' + esc(text) + '">' + (text === '' ? '—' : esc(text)) + '</td>';
+    return '<td class="c-txt' + (tab === '업무일지' && h === '업무내용' ? ' wide' : '') +
+      (tab === '업무일지' && h === '작성자' ? ' c-who' : '') +
+      (tab === '업무일지' && h === '구분' ? ' c-kind' : '') +
+      (tab === '업무일지' && h === '비고' ? ' c-note' : '') +
+      '" title="' + esc(text) + '">' + (text === '' ? '—' : esc(text)) + '</td>';
+  }
+
+  function emptyNote(tab){
+    var s = SEL[tab] || {};
+    if (tab === '업무일지') {
+      if (s.범위 === 'week') {
+        return '<span class="jempty"><span class="big">최근 7일에는 기록이 없습니다.</span>' +
+          '<span class="hint">' + esc(shortDate(kstDay(-6)) + ' ~ ' + shortDate(kstDay(0))) + ' 사이에 남기신 업무일지가 없습니다.</span>' +
+          '<button type="button" data-jump="all">전체 기록 보기</button></span>';
+      }
+      if (s.날짜) {
+        return '<span class="jempty"><span class="big">' + esc(dayFull(s.날짜)) + '에는 기록이 없습니다.</span>' +
+          '<span class="hint">그날 하신 일을 왼쪽(위) 입력란에서 남기시거나, 다른 날짜를 골라 보세요.</span>' +
+          '<button type="button" data-jump="all">전체 기록 보기</button></span>';
+      }
+      if (!DATA[tab].length) return '아직 기록이 없습니다.<br>왼쪽(위) 입력란에서 첫 기록을 남겨 보세요.';
+    }
+    var all = DATA[tab].length;
+    return all ? '조건에 맞는 기록이 없습니다.<br>검색어를 지우거나 다른 조건으로 골라 보세요.'
+               : '아직 기록이 없습니다.<br>왼쪽(위) 입력란에서 첫 기록을 남겨 보세요.';
   }
 
   function renderTable(tab){
     var rows = filtered(tab), cfg = CFG[tab], box = $('#tbl-' + tab);
     if (!box) return;
     var shown = rows.slice(0, MAXROWS);
-    var html = '<table><thead><tr>' + cfg.headers.map(function (h) {
+    var journal = (tab === '업무일지');
+    /* 업무일지는 날짜를 머리줄로 묶어 보여 주니 날짜 열은 뺀다 */
+    var heads = journal ? cfg.headers.filter(function (h) { return h !== '날짜'; }) : cfg.headers;
+    var cols = journal
+      ? '<colgroup><col class="w-who"><col class="w-kind"><col><col class="w-state"><col class="w-note"></colgroup>'
+      : '';
+    var html = '<table' + (journal ? ' class="journal"' : '') + '>' + cols + '<thead><tr>' + heads.map(function (h) {
       return '<th scope="col">' + esc(h) + '</th>';
     }).join('') + '</tr></thead><tbody>';
     if (!shown.length) {
-      var all = DATA[tab].length;
-      html += '<tr><td class="empty" colspan="' + cfg.headers.length + '">' +
-        (all ? '조건에 맞는 기록이 없습니다.<br>검색어를 지우거나 다른 조건으로 골라 보세요.'
-             : '아직 기록이 없습니다.<br>왼쪽(위) 입력란에서 첫 기록을 남겨 보세요.') +
-        '</td></tr>';
+      html += '<tr class="emptyrow"><td class="empty" colspan="' + heads.length + '">' + emptyNote(tab) + '</td></tr>';
+    } else if (journal) {
+      /* 날짜별로 머리줄을 넣어 최신 날부터 차례로 보여 준다 */
+      var cnt = {}, jdk = cfg.date, cur = null;
+      shown.forEach(function (r) { var d = fmtDate(r[jdk]); cnt[d] = (cnt[d] || 0) + 1; });
+      html += shown.map(function (r) {
+        var d = fmtDate(r[jdk]), head = '';
+        if (d !== cur) {
+          cur = d;
+          head = '<tr class="daysep"><td colspan="' + heads.length + '">' +
+            '<span class="dd">' + esc(dayLabel(d) || '날짜 없음') + '</span>' +
+            (d ? '<span class="dw">' + esc(dayWord(d)) + '요일</span>' : '') +
+            '<span class="cnt">' + fmtNum(cnt[d] || 0) + '건</span></td></tr>';
+        }
+        return head + '<tr>' + heads.map(function (h) { return cell(tab, h, r); }).join('') + '</tr>';
+      }).join('');
     } else {
       html += shown.map(function (r) {
         return '<tr>' + cfg.headers.map(function (h) { return cell(tab, h, r); }).join('') + '</tr>';
@@ -1872,6 +2094,84 @@ main::-webkit-scrollbar-track, .table-wrap::-webkit-scrollbar-track{ background:
       }).join('');
       sel.value = prev;
     });
+  }
+
+  /* ══ 업무일지 — 날짜로 보기 ════════════════════════ */
+  function jMode(){
+    var s = SEL['업무일지'];
+    if (s.범위 === 'week') return 'week';
+    if (!s.날짜) return 'all';
+    if (s.날짜 === kstDay(0)) return 'today';
+    if (s.날짜 === kstDay(-1)) return 'yesterday';
+    return 'day';
+  }
+
+  function renderJBar(){
+    var s = SEL['업무일지'];
+    if (!s) return;
+    var mode = jMode();
+    $$('#jump-업무일지 button').forEach(function (b) {
+      var on = (b.dataset.jump === mode);
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var jd = $('#jd-업무일지');
+    if (jd && jd.value !== (s.날짜 || '')) jd.value = s.날짜 || '';
+
+    var rows = filtered('업무일지'), line = $('#jline-업무일지');
+    if (line) {
+      var html;
+      if (mode === 'all') {
+        html = '<b>전체 ' + fmtNum(rows.length) + '건</b> <span class="mute">· 날짜별로 최신 날 먼저 모아 봅니다.</span>';
+      } else if (mode === 'week') {
+        html = '<b>최근 7일 ' + fmtNum(rows.length) + '건</b> <span class="mute">· ' +
+               esc(shortDate(kstDay(-6)) + ' ~ ' + shortDate(kstDay(0)) + ' (오늘 포함)') + '</span>';
+      } else {
+        html = '<b>' + esc(dayFull(s.날짜)) + '</b> <span class="mute">· ' +
+               (rows.length ? fmtNum(rows.length) + '건' : '기록 없음') + '</span>';
+      }
+      line.innerHTML = html;
+    }
+
+    var hist = $('#jhist-업무일지');
+    if (!hist) return;
+    var dk = CFG['업무일지'].date, cnt = {}, order = [];
+    DATA['업무일지'].forEach(function (r) {
+      var d = fmtDate(r[dk]);
+      if (!d) return;
+      if (!cnt[d]) { cnt[d] = 0; order.push(d); }
+      cnt[d]++;
+    });
+    order.sort().reverse();
+    var pick = order.slice(0, 6);
+    if (!pick.length) { hist.hidden = true; hist.innerHTML = ''; return; }
+    hist.hidden = false;
+    hist.innerHTML = '<span class="hl">기록 있는 날</span>' + pick.map(function (d) {
+      return '<button type="button" data-jday="' + d + '"' + (d === s.날짜 ? ' class="on"' : '') + '>' +
+             shortDate(d) + ' · ' + fmtNum(cnt[d]) + '</button>';
+    }).join('') + (order.length > pick.length
+      ? '<span class="more">외 ' + fmtNum(order.length - pick.length) + '일</span>' : '');
+  }
+
+  function renderJournal(){
+    renderJBar();
+    renderTable('업무일지');
+    renderSummary('업무일지');
+  }
+
+  function setJDate(d){
+    var s = SEL['업무일지'];
+    s.날짜 = d || '';
+    s.범위 = '';
+    renderJournal();
+  }
+  function setJump(mode){
+    var s = SEL['업무일지'];
+    if (mode === 'week')           { s.날짜 = '';        s.범위 = 'week'; }
+    else if (mode === 'today')     { s.날짜 = kstDay(0);  s.범위 = ''; }
+    else if (mode === 'yesterday') { s.날짜 = kstDay(-1); s.범위 = ''; }
+    else                           { s.날짜 = '';        s.범위 = ''; }
+    renderJournal();
   }
 
   /* ══ 렌더링: 요약 ═════════════════════════════════ */
@@ -2082,6 +2382,7 @@ main::-webkit-scrollbar-track, .table-wrap::-webkit-scrollbar-track{ background:
 
   function renderAll(){
     renderFilters('업무일지'); renderFilters('고객예약');
+    renderJBar();
     renderHome();
     renderHomeCal();
     renderCalTable(); renderCalSummary();
@@ -2213,6 +2514,11 @@ main::-webkit-scrollbar-track, .table-wrap::-webkit-scrollbar-track{ background:
           throw new Error('저장이 되지 않았습니다' + (out && out.error ? ' (' + out.error + ')' : '') + '.');
         }
         clearForm(tab, true);
+        /* 날짜로 보고 있을 때는 저장한 날짜로 화면을 옮겨, 방금 쓴 기록이 바로 보이게 한다 */
+        if (tab === '업무일지' && (SEL['업무일지'].날짜 || SEL['업무일지'].범위)) {
+          SEL['업무일지'].날짜 = fmtDate(row.날짜) || SEL['업무일지'].날짜;
+          SEL['업무일지'].범위 = '';
+        }
         state.loading = false;
         state.calCheck = (tab === '고객예약') ? { before: CAL.length } : null;
         load({ silent:true, afterSave:'「' + tab + '」에 저장했습니다. 시트에도 바로 반영되었습니다.' });
@@ -3000,6 +3306,35 @@ main::-webkit-scrollbar-track, .table-wrap::-webkit-scrollbar-track{ background:
       });
     });
 
+    /* 📅 업무일지 — 날짜로 보기 */
+    var $jDate = $('#jd-업무일지');
+    if ($jDate) {
+      var onJDate = function () { setJDate($jDate.value); };
+      $jDate.addEventListener('input', onJDate);
+      $jDate.addEventListener('change', onJDate);
+    }
+    var $jump = $('#jump-업무일지');
+    if ($jump) $jump.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('[data-jump]') : null;
+      if (b) setJump(b.dataset.jump);
+    });
+    var $jhist = $('#jhist-업무일지');
+    if ($jhist) $jhist.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('[data-jday]') : null;
+      if (b) setJDate(b.dataset.jday);
+    });
+    var $jtbl = $('#tbl-업무일지');
+    if ($jtbl) $jtbl.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('[data-jump]') : null;
+      if (b) setJump(b.dataset.jump);
+    });
+    $$('[data-jstep]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var base = SEL['업무일지'].날짜 || kstDay(0);
+        setJDate(jdShift(base, +b.dataset.jstep));
+      });
+    });
+
     var pay = $('#l-pay'), ded = $('#l-ded');
     if (pay) pay.addEventListener('input', recalcNet);
     if (ded) ded.addEventListener('input', recalcNet);
@@ -3268,6 +3603,7 @@ main::-webkit-scrollbar-track, .table-wrap::-webkit-scrollbar-track{ background:
     wire();
     KEYS.forEach(function (tab) { clearForm(tab, false); });
     renderFilters('업무일지'); renderFilters('고객예약');
+    renderJBar();
     invInit();
     var saved = null;
     try { saved = localStorage.getItem('sansuyu-workcenter-panel'); } catch (e) {}
