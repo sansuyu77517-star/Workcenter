@@ -504,6 +504,11 @@ td.c-people{ white-space:nowrap; font-size:14px; font-weight:700; color:var(--in
 .inv-empty p{ margin:0 0 14px; font-size:14.5px; color:var(--ink-mute); line-height:1.75; }
 .inv-empty ol{ display:inline-block; text-align:left; margin:0 0 16px; padding-left:20px; font-size:14.5px; color:var(--ink-soft); line-height:1.85; }
 .inv-empty ol li::marker{ color:var(--gold); }
+.inv-empty .inv-note{
+  margin:14px auto 0; max-width:560px; padding:10px 14px;
+  background:var(--gold-soft); border:1px solid #EBDCB9; border-radius:10px;
+  font-size:13px; color:#5C4A22; line-height:1.65;
+}
 .inv-log{ margin:16px 0 0; border-top:1px solid var(--hair-2); padding-top:4px; }
 .inv-log li .t{ font-weight:700; }
 .inv-log .s{ max-width:54%; overflow:hidden; text-overflow:ellipsis; }
@@ -2642,7 +2647,10 @@ main::-webkit-scrollbar-track, .table-wrap::-webkit-scrollbar-track{ background:
           '<li>「품목 추가」를 눌러 품목명·체험프로그램·현재수량을 적습니다.</li>' +
           '<li>1인 사용량을 적어 둡니다. (예: 씨앗베개 1명 = 씨앗 1봉)</li>' +
           '<li>체험을 마치면 위에서 프로그램과 인원만 적고 「재고에서 빼기」를 누릅니다.</li>' +
-        '</ol><div><button class="btn gold" type="button" data-inv-add>첫 품목 담기</button></div>';
+        '</ol><div><button class="btn gold" type="button" data-inv-add>첫 품목 담기</button></div>' +
+        (INV.src === 'local'
+          ? '<p class="inv-note">지금은 이 브라우저에만 담깁니다. 휴대폰·PC에서도 함께 보시려면 김비서에게 구글 시트 연동을 부탁해 주세요.</p>'
+          : '');
       empty.hidden = false;
       return;
     }
