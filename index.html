@@ -2337,7 +2337,7 @@ main::-webkit-scrollbar-track, .table-wrap::-webkit-scrollbar-track{ background:
   var INV_UNITS    = ['개','봉','병','장','세트','g','ml','m','롤','박스'];
   var INV_STATES   = ['넉넉함','절반 이하','주문 필요'];
   var INV = {
-    rows:[], log:[], src:'local', pending:false, loaded:false, pushed:false,
+    rows:[], log:[], src:'local', pending:false, loaded:false, pushed:false, sheetEmpty:false,
     sel:{ q:'', prog:'', status:'' }, edit:null
   };
 
@@ -2481,6 +2481,35 @@ main::-webkit-scrollbar-track, .table-wrap::-webkit-scrollbar-track{ background:
       });
     });
   }
+  /* 시트에 재고관리가 생겼는데 시트가 비어 있을 때 — 이 브라우저 재고를 시트로 올립니다 */
+  function invMigrate(){
+    if (INV.src !== 'sheet' || !INV.rows.length) return;
+    var items = INV.rows.slice(), left = items.length, failed = false;
+    banner('work', '이 브라우저의 재고 ' + fmtNum(items.length) + '개를 구글 시트로 올리고 있습니다…');
+    items.forEach(function (it) {
+      fetch(API_URL, {
+        method:'POST', redirect:'follow',
+        headers:{ 'Content-Type':'text/plain;charset=utf-8' },
+        body: JSON.stringify({ tab:'재고관리', action:'append', row: invSheetRow(it) })
+      }).then(function (res) { return res.text(); }).then(function (txt) {
+        var out = null;
+        try { out = JSON.parse(txt); } catch (e) { out = null; }
+        if (!out || out.ok !== true) failed = true;
+      }).catch(function () { failed = true; }).then(function () {
+        left -= 1;
+        if (left > 0) return;
+        if (failed) {
+          banner('warn', '시트로 올리지 못했습니다. 재고는 이 브라우저에 그대로 있습니다.', { ms:8000 });
+        } else {
+          INV.sheetEmpty = false;
+          invSaveLocal();
+          ok('재고를 구글 시트에 올렸습니다. 이제 휴대폰에서도 함께 보입니다.');
+          load({ silent:true });
+        }
+      });
+    });
+  }
+
   function invApplySheet(data){
     var has = !!(data && Object.prototype.hasOwnProperty.call(data, '재고관리'));
     if (!has) { INV.src = 'local'; invRenderStore(); return; }
@@ -2497,7 +2526,8 @@ main::-webkit-scrollbar-track, .table-wrap::-webkit-scrollbar-track{ background:
       return invClean(item);
     }).filter(Boolean);
     /* 시트가 비어 있는데 이 브라우저에 재고가 있으면 그것을 그대로 보여 드립니다 */
-    if (!list.length && INV.rows.length) { invRenderStore(); return; }
+    if (!list.length && INV.rows.length) { INV.sheetEmpty = true; invRenderStore(); return; }
+    INV.sheetEmpty = false;
     INV.rows = invFixCodes(list);
     invSaveLocal();
     invRenderStore();
@@ -2566,6 +2596,11 @@ main::-webkit-scrollbar-track, .table-wrap::-webkit-scrollbar-track{ background:
       } else {
         el.dataset.state = 'sheet';
         tx.innerHTML = '구글 시트 「재고관리」와 연결되어 있습니다 · 마지막 확인 ' + esc(kstClock());
+        if (INV.sheetEmpty && INV.rows.length) {
+          tx.innerHTML = '구글 시트 「재고관리」 탭은 아직 비어 있고, 이 브라우저에 재고 <b>' +
+            fmtNum(INV.rows.length) + '개</b>가 있습니다. 시트로 올려 두면 휴대폰에서도 함께 보입니다. ' +
+            '<button class="btn ghost" type="button" id="btnInvMigrate" style="min-height:34px;font-size:13.5px;padding:5px 11px">시트로 올리기</button>';
+        }
       }
       return;
     }
@@ -2994,6 +3029,10 @@ main::-webkit-scrollbar-track, .table-wrap::-webkit-scrollbar-track{ background:
     $('#invList').addEventListener('click', invClick);
     $('#invEmpty').addEventListener('click', invClick);
     $('#invModal').addEventListener('click', function (ev) { if (ev.target === this) invClose(); });
+    $('#invStore').addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (t && t.id === 'btnInvMigrate') invMigrate();
+    });
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape' && $('#invModal') && !$('#invModal').hidden) invClose();
     });
