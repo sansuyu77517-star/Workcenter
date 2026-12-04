@@ -405,6 +405,7 @@ tr.daysep .dd{
   color:var(--green-dark); letter-spacing:-.01em;
 }
 tr.daysep .dw{ margin-left:7px; font-size:12.5px; font-weight:800; color:var(--gold-deep); letter-spacing:.02em; }
+tr.daysep .badge{ margin-left:8px; }
 tr.daysep .cnt{ float:right; font-size:12.5px; font-weight:800; color:var(--ink-mute); }
 .jempty{ display:block; }
 .jempty .big{
@@ -2037,6 +2038,8 @@ main::-webkit-scrollbar-track, .table-wrap::-webkit-scrollbar-track{ background:
           head = '<tr class="daysep"><td colspan="' + heads.length + '">' +
             '<span class="dd">' + esc(dayLabel(d) || '날짜 없음') + '</span>' +
             (d ? '<span class="dw">' + esc(dayWord(d)) + '요일</span>' : '') +
+            (d === kstDay(0) ? '<span class="badge on">오늘</span>' : '') +
+            (d === kstDay(-1) ? '<span class="badge off">어제</span>' : '') +
             '<span class="cnt">' + fmtNum(cnt[d] || 0) + '건</span></td></tr>';
         }
         return head + '<tr>' + heads.map(function (h) { return cell(tab, h, r); }).join('') + '</tr>';
